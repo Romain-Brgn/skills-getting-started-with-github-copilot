@@ -1,3 +1,7 @@
+---
+description: API and setup guide for Mergington High School activities.
+---
+
 # Mergington High School Activities API
 
 A super simple FastAPI application that allows students to view and sign up for extracurricular activities.
@@ -6,24 +10,35 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- Unregister participants from activities
 
 ## Getting Started
 
+Run these commands from the repository root.
+
 1. Install the dependencies:
 
-   ```
-   pip install fastapi uvicorn
+   ```sh
+   python -m pip install -r requirements.txt
    ```
 
 2. Run the application:
 
-   ```
-   python app.py
+   ```sh
+   python -m uvicorn src.app:app --reload
    ```
 
 3. Open your browser and go to:
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
+
+## Tests
+
+Run the backend tests from the repository root:
+
+```sh
+python -m pytest
+```
 
 ## API Endpoints
 
@@ -31,6 +46,7 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| DELETE | `/activities/{activity_name}/signup?email=student@mergington.edu` | Unregister a student from an activity                               |
 
 ## Data Model
 
